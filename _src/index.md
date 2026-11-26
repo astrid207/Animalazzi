@@ -1,10 +1,10 @@
 ---
 layout: layout.njk
-title: Home
+title: Welcome to My Website
 ---
 
 
-## This is my home page
+## This is my first Eleventy project.
 
 This is paragraph
 
