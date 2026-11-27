@@ -3,27 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ title }}</title>
+    <title>{{ title }} | Animalazzi</title>
     <link rel="stylesheet" href="/style.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Lilita+One&family=Mouse+Memoirs&display=swap" rel="stylesheet">
 </head>
 <body>
     <header>
         {% include "nav.html" %}
     </header>
-    {% if title=="Home" %}
-        <div class="hero">
-            <h1>{{ title }}</h1>
-        </div>
-    {% endif %}
+    <div class="hero hero-{{ title | lower }}">
+        {% if title=="Home" %}
+            <div class="hero-content">
+                <h2>Welcome to my</h2>
+                <h1>ANIMALAZZI</h1>
+                <h3>A collection of lovely animal moments captured through my camera.</h3>
+            </div>
+        {% elif title=="Dogs"%}
+             <div class="hero-content">
+                <h1>Lovely Dogs</h1>
+                <p>One of my favorite four-legged stars to capture!</p>
+            </div>
+
+        {% elif title == "Birds" %}
+            <div class="hero-content">
+                <h1>Little Birds</h1>
+                <p>Discover the colourful world of our feathered friends.</p>
+            </div>
+
+        {% elif title == "Squirrels" %}
+            <div class="hero-content">
+                <h1>Curious Squirrels</h1>
+                <p>One of the cuteness animals in the world</p>
+            </div>
+
+        {% endif %}
+    </div>
     
     <div class="wrapper">
-        {% if title!="Home" %}
-            <h1>{{ title }}</h1>
-        {% endif %}
         {{ content | safe }}
     </div>
-    <footer>
-        {% include "nav.html" %}
-    </footer>
 </body>
 </html>
