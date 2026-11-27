@@ -3,7 +3,11 @@
     --pink: #FFB5C0;
     --green: #A8DCAB;
     --white: #FFFFFF;
-    --crean: #FFF9ED;
+    --cream: #FFF9ED;
+
+    --title: "Lilita One", sans-serif;
+    --subtitle: "Mouse Memoirs", sans-serif;
+    --body: "Fredoka", sans-serif;
 }
 
 body {
@@ -17,45 +21,85 @@ header {
 }
 nav ul {
     margin: 0;
-    padding: 0;
+    padding: 1.5vw 20px;
     list-style: none;
     display: flex;
-    gap: 3rem;
+    justify-content: right;
+    align-items: center;
+    gap: 3vw;
+    font-family: var(--title);
+    font-size: 2vw;
+    background-color: var(--green);
 }
 nav a {
-    color: white;
+    color: var(--redBrown);
+    font-weight: 500;
     text-decoration: none;
 }
+nav a:hover {
+    color: var(--pink);
+}
 .hero {
-    display: flex;
-    padding: 50px 25x;
-    justify-content: center;
-    align-items: center;
+    position: relative;
+    width: 100%;
+    height: 45vw;
+    min-height: 320px;
+    max-height: 650px;
+    overflow: hidden;
 }
 
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color:rgba(80, 80, 80, 0.4);
+    z-index: 2;
+}
+.hero img {
+    position: relative;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+    z-index: 1;
+    display: block;
+}
+
+.hero-content {
+    position: absolute;
+    z-index: 3;
+    text-align: left;
+    top: 50%;
+    left: 5%;
+    transform: translateY(-50%);
+}
 .hero h1 {
     font-family: "Lilita One", sans-serif;
+    font-size: 8vw;
+    font-weight: 600;
+    color: var(--redBrown);
+    letter-spacing: 2.5px;
+    margin: 0;
+}
+
+.hero h2 {
+    font-family: "Mouse Memoirs", sans-serif;
+    font-size: 6vw;
+    font-weight: 400;
+    margin-bottom: 0;
+}
+
+.hero h3 {
+    font-family: "Fredoka", sans-serif;
     font-size: 3vw;
     font-weight: 400;
-    margin: 10px 0;
-}
-
-.h2 {
-    font-family: "Fredoka", sans-serif;
-    font-size: 36px;
-    font-weight: 400;
-    margin: 10px 0;
-}
-
-.h3 {
-    font-family: "Fredoka", sans-serif;
-    font-size: 2vw;
-    font-weight: 400;
-    margin: 15px 0;
     font-style: italic;
+    color: var(--white);
+    margin-top: 0;
+    white-space: nowrap;
 }
 
-p {
+.hero p {
     font-family: "Fredoka", sans-serif;
     line-height: 1.6;
     font-style: italic;
@@ -64,4 +108,107 @@ p {
     max-width: 1200px;
     margin: 0 auto;
     padding: 50px 30px;
+}
+
+.about {
+    background-color: var(--white);
+    padding: 2.5vw 3vw;
+    border-radius: 1.5vw;
+    margin-bottom: 3vw;
+    border-left: 0.6vw solid var(--pink);
+}
+.about h2 {
+    font-family: var(--title);
+    font-size: 4vw;
+    color: var(--redBrown);
+    margin: 0 0 1vw;
+}
+.about p {
+    font-family: var(--body);
+    font-size: 2vw;
+    line-height: 1.7;
+    color: var(--redBrown);
+    margin: 0;
+    max-width: 70vw;
+}
+
+.animal-section h1{
+    font-family: var(--title);
+    font-size: 4vw;
+    color: var(--redBrown);
+    text-align: center;
+    background-color: var(--pink);
+    width: 100%;
+}
+.row{
+    display: flex;
+    gap: 20px;
+    perspective: 1200px;
+}
+.card{
+    width: 33.33%;
+    background-color: var(--green);
+    border: 3.8px pink solid;
+    border-radius: 20px;
+}
+.card-img{
+    height: 350px;
+    overflow: hidden;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+}
+.card-img img{
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    transition: all 400ms;
+    position: relative;
+    display: block;
+    object-fit: contain;
+    object-position: center;
+}
+.card:hover{
+    .card-img img {
+        transform: scale(1.1);
+    }
+}
+.card-content{
+    padding: 20px;
+}
+.card-content h2{
+    color: #8A4C57;
+    margin: 0;
+    font-size: 4vw;
+    font-family: var(--subtitle)
+}
+.card-content p{
+    font-family: var(--body);
+    font-size: 17px;
+    margin-top: 0;
+}
+.button {
+    border-radius: 5px;
+    padding: 0.4em;
+    background-color: brown;
+    color: white;
+    text-decoration: none;
+    display: inline-block;
+}
+a.button:hover {
+    animation: wiggle 200ms linear infinite alternate;
+}
+
+@keyframes wiggle {
+    0% {transform: rotate(3deg)}
+    100% {transform: rotate(-3deg)}
+}
+
+@media screen and (max-width: 900px) {
+    .row {
+        display: block;
+    }
+    .card {
+        width: auto;
+        margin-bottom: 10px;
+    }
 }
