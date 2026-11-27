@@ -41,7 +41,7 @@ title: Home
         <div class="card">
             <!-- Card Image -->
             <div class="card-img">
-                <img src="/img/squirrel1.jpg" alt="Red-breasted Buthatch">
+                <img src="/img/squirrel1.jpg">
             </div>
             <!-- Content -->
             <div class="card-content">
